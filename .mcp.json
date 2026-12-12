@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "muscle-memory": {
+      "type": "http",
+      "url": "https://api.musclememory.co/mcp"
+    }
+  }
+}
