@@ -1,0 +1,13 @@
+# Tablero de Muscle Memory en http://localhost:8501 (ver README).
+#   Habla con https://api.musclememory.co y https://auth.musclememory.co; Keycloak solo acepta
+#   la redirección de los tableros a localhost o 127.0.0.1.
+name: mm-tablero
+
+services:
+  tablero:
+    build: .
+    ports: ["127.0.0.1:8501:8501"]
+    environment:
+      TABLERO_TZ: ${TABLERO_TZ:-America/Bogota} # «hoy» del rango; el contenedor corre en UTC
+    volumes:
+      - ./.streamlit:/app/.streamlit # config.toml + secrets.toml (este último fuera de git)

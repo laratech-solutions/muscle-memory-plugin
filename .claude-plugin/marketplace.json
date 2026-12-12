@@ -1,0 +1,18 @@
+{
+  "name": "laratech",
+  "description": "Plugins de Laratec SAS para Claude.",
+  "owner": {
+    "name": "Laratec SAS",
+    "email": "cristian@laratec.co",
+    "url": "https://laratec.co"
+  },
+  "plugins": [
+    {
+      "name": "muscle-memory",
+      "source": "./",
+      "description": "Conector de Muscle Memory y skills para entrenar con tu asistente.",
+      "category": "salud",
+      "tags": ["entrenamiento", "fitness", "salud"]
+    }
+  ]
+}

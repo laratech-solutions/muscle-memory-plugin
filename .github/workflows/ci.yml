@@ -1,0 +1,51 @@
+# CI del plugin: estructura, plantilla del tablero y secretos. Sin red hacia Muscle Memory.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_IMAGE: "python:3.13.18-slim" # la misma del Dockerfile de la plantilla
+  GITLEAKS_VERSION: "8.30.1"
+
+jobs:
+  estructura:
+    name: Estructura del plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: JSON, nombres y frontmatter
+        run: docker run --rm -v "$PWD:/src:ro" -w /src "$PYTHON_IMAGE" python scripts/validar.py
+
+  tablero:
+    name: Plantilla del tablero (ruff + pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint y tests
+        working-directory: skills/generar-tablero/plantilla
+        run: |
+          docker run --rm -v "$PWD:/src:ro" -w /src "$PYTHON_IMAGE" sh -c \
+            'pip install --no-cache-dir --root-user-action=ignore -q -r requirements-dev.txt && ruff check --no-cache . && ruff format --check --no-cache . && pytest -q -p no:cacheprovider'
+
+  secretos:
+    name: Secretos (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Instalar gitleaks (binario oficial + checksum)
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          tgz="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$tgz"
+          curl -sSfL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" | grep " $tgz\$" | sha256sum -c -
+          tar -xzf "$tgz" gitleaks
+      - name: Escanear historial
+        run: ./gitleaks git --redact --verbose --exit-code 1 .
