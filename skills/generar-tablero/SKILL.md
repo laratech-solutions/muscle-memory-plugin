@@ -36,9 +36,12 @@ generar.
 2. **Buscar la evidencia** (búsqueda web) si piden algo "con respaldo científico": el método
    original, la fórmula y sus límites conocidos. Cita las fuentes en la sección de método.
 3. **Mapear al catálogo** con `get_analytics_catalog`: datasets (sets, sessions, activities,
-   zone_sets, soreness, effort, checkins, measurements), dimensiones, medidas, filtros y topes
+   zone_sets, soreness, effort, checkins, measurements, meals), dimensiones, medidas, filtros y topes
    (400 días, 50 atletas, 5.000 filas, 2.000 grupos, 30 consultas por minuto). Si algo falta,
    dilo antes de generar.
+   `meals` trae un alimento por fila con rangos (`kcal_min`, `kcal_max`…): suma los mínimos y los
+   máximos por separado y dibuja la banda, no el punto medio. Compara días solo con
+   `day_complete`, y avisa si hay alimentos con el valor vacío (la suma se queda corta).
 4. **Probar los datos.** Con `get_metric` o `query_analytics` corre la consulta real para ver
    que trae lo esperado (columnas, días faltantes en `missing`, omitidos en `omitted`).
 5. **Generar desde la plantilla.** Copia `plantilla/` a una carpeta nueva del usuario y cambia
@@ -59,7 +62,7 @@ generar.
 ## Entrenador sobre alumnos
 
 - `athlete_ids` en el cuerpo de la consulta. Un alumno sin el permiso «Ver el mapa» sale en
-  `omitted`: muéstralo como aviso, no como error.
+  `omitted`: muéstralo como aviso, no como error. `meals` pide otro permiso, «Ver mi alimentación».
 - Lo que el servidor no devuelve (alumnos omitidos, datos privados) no se deduce ni se
   aproxima con otros datos.
 
