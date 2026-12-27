@@ -1,8 +1,8 @@
 # Muscle Memory para Claude
 
 Plugin oficial de [Muscle Memory](https://musclememory.co) para Claude Code: conecta tu memoria de
-entrenamiento (mapa corporal de molestias y esfuerzo, rutinas, mediciones, equipo y la relación
-entrenador–alumno) y trae skills para que el asistente la use bien.
+entrenamiento (mapa corporal de molestias y esfuerzo, rutinas, mediciones, alimentación, equipo y la
+relación entrenador–alumno) y trae skills para que el asistente la use bien.
 
 Este repositorio solo tiene instrucciones (skills) y la dirección del conector. Ningún dato tuyo
 vive aquí: todo queda en tu cuenta de Muscle Memory y el asistente lo lee con tu permiso.
@@ -13,6 +13,7 @@ vive aquí: todo queda en tu cuenta de Muscle Memory y el asistente lo lee con t
 | --- | --- |
 | Conector `muscle-memory` | Servidor MCP (*Model Context Protocol*) en `https://api.musclememory.co/mcp`. Entra con tu cuenta por OAuth: no necesitas API key. |
 | Skill `guiar-sesion-entrenamiento` | Te guía en una sesión en vivo: check-in, plan, un ejercicio a la vez (armado, cues, respiración, bandera roja) y registro de lo que cuentes. |
+| Skill `registrar-comidas` | Le mandas la foto de un plato o le cuentas qué comiste y lo registra por alimento, con rangos en vez de cifras exactas. Corrige, cierra el día cuando confirmas que anotaste todo y cambia tu objetivo. La foto no se guarda y no da dietas. |
 | Skill `privacidad-datos-salud` | Cuando compartes un examen, un medicamento o una condición médica, te pregunta una sola vez qué puede ver tu entrenador y respeta lo que decidas. Del lado del entrenador, explica los avisos privados sin especular. |
 | Skill `generar-tablero` | Genera un tablero de reportes en Python (Streamlit) que corre en tu computador con Docker y lee tu analítica en modo solo lectura. Trae su plantilla. |
 
@@ -27,7 +28,7 @@ Dentro de Claude Code:
 
 - El primer comando registra este repositorio como catálogo (*marketplace*) con el nombre
   `laratech`. No instala nada todavía.
-- El segundo instala el plugin `muscle-memory` de ese catálogo: las tres skills y el conector.
+- El segundo instala el plugin `muscle-memory` de ese catálogo: las cuatro skills y el conector.
 
 Luego conecta tu cuenta:
 
@@ -50,11 +51,12 @@ claude plugin install muscle-memory@laratech
 ### Usarlo
 
 No tienes que llamar las skills: Claude las usa sola cuando aplica («empecemos el
-entrenamiento», «te paso mi examen de sangre», «hazme un tablero de mi carga»). Si quieres
+entrenamiento», «este fue mi almuerzo», «te paso mi examen de sangre», «hazme un tablero de mi carga»). Si quieres
 llamarlas a mano, van con el nombre del plugin delante:
 
 ```text
 /muscle-memory:guiar-sesion-entrenamiento
+/muscle-memory:registrar-comidas
 /muscle-memory:privacidad-datos-salud
 /muscle-memory:generar-tablero
 ```
@@ -93,6 +95,7 @@ Guía completa: [musclememory.co/ayuda/claude](https://musclememory.co/ayuda/cla
   cuando quieras.
 - Tus datos de salud son privados frente a tu entrenador por defecto (privado con aviso), y
   la skill de privacidad te deja cambiarlo sin presiones.
+- Lo que comes tampoco lo ve tu entrenador, salvo que le des ese permiso aparte.
 - [Política de privacidad](https://musclememory.co/privacidad) ·
   [Términos](https://musclememory.co/terminos)
 
