@@ -1,0 +1,24 @@
+{
+  "name": "muscle-memory",
+  "displayName": "Muscle Memory",
+  "version": "1.2.0",
+  "description": "Tu memoria de entrenamiento en Claude: el conector de Muscle Memory (mapa corporal, rutinas, mediciones, alimentación y entrenador–alumno) y skills para guiar una sesión, registrar comidas y cuidar la privacidad de los datos de salud.",
+  "author": {
+    "name": "Laratec SAS",
+    "email": "cristian@laratec.co",
+    "url": "https://musclememory.co"
+  },
+  "homepage": "https://musclememory.co/ayuda/claude",
+  "repository": "https://github.com/laratech-solutions/muscle-memory-plugin",
+  "license": "MIT",
+  "keywords": [
+    "entrenamiento",
+    "fitness",
+    "gimnasio",
+    "salud",
+    "alimentación",
+    "mcp",
+    "muscle-memory"
+  ],
+  "privacyPolicyUrl": "https://musclememory.co/privacidad"
+}

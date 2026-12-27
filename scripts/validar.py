@@ -1,4 +1,4 @@
-"""Revisa la estructura del plugin sin red: JSON válidos, nombres y frontmatter de las skills.
+"""Revisa la estructura de los plugins sin red: JSON válidos, nombres y frontmatter de las skills.
 
 Uso: python scripts/validar.py   (desde la raíz del repo)
 """
@@ -26,35 +26,10 @@ def frontmatter(text: str) -> dict[str, str]:
     return out
 
 
-def main() -> int:
-    errs: list[str] = []
-    plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
-    market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
-    mcp = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
-
-    if not KEBAB.match(plugin.get("name", "")):
-        errs.append("plugin.json: name debe ir en kebab-case")
-    if not plugin.get("version"):
-        errs.append("plugin.json: falta version")
-    names = [p.get("name") for p in market.get("plugins", [])]
-    if plugin.get("name") not in names:
-        errs.append("marketplace.json: no lista el plugin de plugin.json")
-    for p in market.get("plugins", []):
-        if "version" in p:
-            errs.append(f"marketplace.json: {p['name']} no lleva version (manda la de plugin.json)")
-    for key in ("name", "owner", "plugins"):
-        if key not in market:
-            errs.append(f"marketplace.json: falta {key}")
-
-    servers = mcp.get("mcpServers", {})
-    if servers.get("muscle-memory") != {"type": "http", "url": MCP_URL}:
-        errs.append(f".mcp.json: muscle-memory debe ser http a {MCP_URL}, sin headers ni API keys")
-    if re.search(r"mm_[A-Za-z0-9]", json.dumps(mcp)):
-        errs.append(".mcp.json: parece traer una API key")
-
-    skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
+def check_skills(folder: pathlib.Path, errs: list[str]) -> int:
+    skills = sorted(p for p in (folder / "skills").iterdir() if p.is_dir())
     if not skills:
-        errs.append("no hay skills")
+        errs.append(f"{folder.name}: no hay skills")
     for d in skills:
         f = d / "SKILL.md"
         if not f.exists():
@@ -66,12 +41,58 @@ def main() -> int:
         desc = fm.get("description", "")
         if not desc or len(desc) > 1024:
             errs.append(f"{d.name}: description vacía o de más de 1024 caracteres")
+    return len(skills)
+
+
+def check_directory_files(folder: pathlib.Path, errs: list[str]) -> None:
+    """El directorio de Claude no acepta código de organizaciones sin verificar."""
+    allowed = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json", "LICENSE", "README.md"}
+    for f in sorted(p for p in folder.rglob("*") if p.is_file()):
+        rel = f.relative_to(folder).as_posix()
+        if rel not in allowed and not re.fullmatch(r"skills/[a-z0-9-]+/(?:[a-z0-9-]+/)*[A-Za-z0-9-]+\.md", rel):
+            errs.append(f"{folder.name}/{rel}: el directorio de Claude no acepta este archivo")
+
+
+def main() -> int:
+    errs: list[str] = []
+    done: list[str] = []
+    market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+    for key in ("name", "owner", "plugins"):
+        if key not in market:
+            errs.append(f"marketplace.json: falta {key}")
+    listed = {p["name"]: p for p in market.get("plugins", [])}
+    folders = sorted(p for p in (ROOT / "plugins").iterdir() if p.is_dir())
+    if set(listed) != {f.name for f in folders}:
+        errs.append("marketplace.json: los plugins no coinciden con las carpetas de plugins/")
+
+    for folder in folders:
+        plugin = json.loads((folder / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        name = plugin.get("name", "")
+        if name != folder.name or not KEBAB.match(name):
+            errs.append(f"{folder.name}: name debe ser el de la carpeta, en kebab-case")
+        if not plugin.get("version"):
+            errs.append(f"{folder.name}: falta version")
+        entry = listed.get(folder.name, {})
+        if entry.get("source") != f"./plugins/{folder.name}":
+            errs.append(f"marketplace.json: source de {folder.name} debe ser ./plugins/{folder.name}")
+        if "version" in entry:
+            errs.append(f"marketplace.json: {folder.name} no lleva version (manda la de plugin.json)")
+        for f in ("README.md", "LICENSE"):
+            if not (folder / f).exists():
+                errs.append(f"{folder.name}: falta {f}")
+        done.append(f"{name} {plugin.get('version')} ({check_skills(folder, errs)} skills)")
+
+    main_plugin = ROOT / "plugins/muscle-memory"
+    mcp = json.loads((main_plugin / ".mcp.json").read_text(encoding="utf-8"))
+    if mcp != {"mcpServers": {"muscle-memory": {"type": "http", "url": MCP_URL}}}:
+        errs.append(f".mcp.json: solo muscle-memory, http a {MCP_URL}, sin headers ni API keys")
+    check_directory_files(main_plugin, errs)
 
     for e in errs:
         print(f"✗ {e}", file=sys.stderr)
     if errs:
         return 1
-    print(f"✓ plugin {plugin['name']} {plugin['version']}: {len(skills)} skills, conector {MCP_URL}")
+    print("✓ " + " · ".join(done) + f" · conector {MCP_URL}")
     return 0
 
 
