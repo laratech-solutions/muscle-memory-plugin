@@ -1,7 +1,7 @@
 {
   "name": "muscle-memory",
   "displayName": "Muscle Memory",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Tu memoria de entrenamiento en Claude: el conector de Muscle Memory (mapa corporal, rutinas, mediciones, alimentación y entrenador–alumno) y skills para guiar una sesión, registrar comidas, cuidar la privacidad de los datos de salud y generar tableros.",
   "author": {
     "name": "Laratec SAS",

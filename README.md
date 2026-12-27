@@ -90,7 +90,13 @@ Guía completa: [musclememory.co/ayuda/claude](https://musclememory.co/ayuda/cla
 
 ## Privacidad
 
-- El plugin no guarda nada en tu computador ni manda datos a ningún lado fuera de Muscle Memory.
+- El plugin no corre ningún programa por su cuenta: son instrucciones y la dirección del conector.
+  Tus datos van y vienen solo entre tu asistente y `api.musclememory.co`; el login es en
+  `auth.musclememory.co`.
+- La excepción es el tablero, y solo si lo pides: Claude crea en tu computador una carpeta con el
+  código. Al levantarlo, Docker descarga la imagen de Python y las librerías de PyPI (versiones
+  fijas), registra el tablero en `auth.musclememory.co` y lee tu analítica de
+  `api.musclememory.co` en modo solo lectura. Queda en `localhost`, sin publicarse.
 - Con OAuth, Claude recibe un token que solo sirve para el MCP de tu cuenta; puedes revocarlo
   cuando quieras.
 - Tus datos de salud son privados frente a tu entrenador por defecto (privado con aviso), y
@@ -107,6 +113,7 @@ Estructura:
 .claude-plugin/
   marketplace.json   catálogo "laratech" con el plugin en la raíz del repo ("source": "./")
   plugin.json        manifiesto del plugin (nombre, versión, enlaces)
+  icon.png           ícono de la ficha en el directorio (512 px, copia de design/marca del backend)
 .mcp.json            conector HTTP a https://api.musclememory.co/mcp (OAuth, sin API key)
 skills/<nombre>/SKILL.md
 skills/generar-tablero/plantilla/   plantilla del tablero (Streamlit) con sus tests
