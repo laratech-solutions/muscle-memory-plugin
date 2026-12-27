@@ -1,0 +1,22 @@
+{
+  "name": "muscle-memory-tableros",
+  "displayName": "Muscle Memory: tableros",
+  "version": "1.0.0",
+  "description": "Genera tableros de reportes en Python (Streamlit) con tus datos de Muscle Memory. Corren en tu computador con Docker, en modo solo lectura. Usa el conector del plugin muscle-memory.",
+  "author": {
+    "name": "Laratec SAS",
+    "email": "cristian@laratec.co",
+    "url": "https://musclememory.co"
+  },
+  "homepage": "https://musclememory.co/ayuda/claude",
+  "repository": "https://github.com/laratech-solutions/muscle-memory-plugin",
+  "license": "MIT",
+  "keywords": [
+    "entrenamiento",
+    "fitness",
+    "reportes",
+    "streamlit",
+    "muscle-memory"
+  ],
+  "privacyPolicyUrl": "https://musclememory.co/privacidad"
+}

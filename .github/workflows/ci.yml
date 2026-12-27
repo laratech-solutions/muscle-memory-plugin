@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint y tests
-        working-directory: skills/generar-tablero/plantilla
+        working-directory: plugins/muscle-memory-tableros/skills/generar-tablero/plantilla
         run: |
           docker run --rm -v "$PWD:/src:ro" -w /src "$PYTHON_IMAGE" sh -c \
             'pip install --no-cache-dir --root-user-action=ignore -q -r requirements-dev.txt && ruff check --no-cache . && ruff format --check --no-cache . && pytest -q -p no:cacheprovider'

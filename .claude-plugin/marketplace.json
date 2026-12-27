@@ -9,10 +9,24 @@
   "plugins": [
     {
       "name": "muscle-memory",
-      "source": "./",
+      "source": "./plugins/muscle-memory",
       "description": "Conector de Muscle Memory y skills para entrenar con tu asistente.",
       "category": "salud",
-      "tags": ["entrenamiento", "fitness", "salud"]
+      "tags": [
+        "entrenamiento",
+        "fitness",
+        "salud"
+      ]
+    },
+    {
+      "name": "muscle-memory-tableros",
+      "source": "./plugins/muscle-memory-tableros",
+      "description": "Tableros de reportes en Python con tus datos de Muscle Memory.",
+      "category": "salud",
+      "tags": [
+        "entrenamiento",
+        "reportes"
+      ]
     }
   ]
 }
