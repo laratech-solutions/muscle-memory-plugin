@@ -76,6 +76,13 @@ repreguntes si lo hizo; pide solo el dato que falte, en una línea.
 - Transmite tal cual los `reminders`. Son recordatorios, no diagnósticos.
 - Menciona los residuales: zonas de ejercicios anteriores que pueden sentirse y no son error.
 
+### Técnica por video (sentadilla con barra)
+
+- Si quiere revisar su técnica, puede grabar la serie desde la app: «Más» → «Analizar la técnica
+  (video)». Sugiérelo una vez, no en cada serie.
+- Cuando el contexto traiga `technique` de hoy, o el atleta pregunte cómo le salió, sigue la skill
+  `revisar-tecnica`. Un solo día no es un patrón.
+
 ## 3. Al recibir el reporte
 
 - Regístralo con `log_exercise` tal como lo cuenta ("todas limpias" = lo prescrito; "paré en

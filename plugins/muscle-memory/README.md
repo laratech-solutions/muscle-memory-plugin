@@ -12,13 +12,16 @@ trae skills para que el asistente la use bien. Necesitas una cuenta de Muscle Me
   respiración y cuándo parar) y registro de lo que cuentes.
 - **Registrar comidas.** Le mandas la foto de un plato o le cuentas qué comiste y lo registra por
   alimento, con rangos en vez de cifras exactas. La foto no se guarda y no da dietas.
+- **Revisar la técnica.** Te explica cómo te salió una serie que analizaste con la app (por ahora, la
+  sentadilla con barra): qué error se repite, cuánto creerle y qué probar la próxima vez. El video se
+  analiza en el teléfono y no se sube.
 - **Privacidad de los datos de salud.** Cuando compartes un examen, un medicamento o una condición,
   te pregunta una sola vez qué puede ver tu entrenador y respeta lo que decidas.
 
 ## Cómo se usa
 
 No tienes que llamar las skills: Claude las usa cuando aplican. Por ejemplo: «empecemos el
-entrenamiento», «este fue mi almuerzo» o «te paso mi examen de sangre».
+entrenamiento», «este fue mi almuerzo», «¿cómo me salió la sentadilla?» o «te paso mi examen de sangre».
 
 La primera vez se abre el inicio de sesión de Muscle Memory (correo o Google) y la pantalla de
 permisos. Puedes quitarle el acceso cuando quieras en «Apps conectadas», en la web.
