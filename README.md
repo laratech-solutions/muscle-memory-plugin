@@ -18,6 +18,7 @@ porque trae código, y el directorio de Claude solo lo acepta de organizaciones 
 | Conector `muscle-memory` | Servidor MCP (*Model Context Protocol*) en `https://api.musclememory.co/mcp`. Entra con tu cuenta por OAuth: no necesitas API key. |
 | Skill `guiar-sesion-entrenamiento` | Te guía en una sesión en vivo: check-in, plan, un ejercicio a la vez (armado, cues, respiración, bandera roja) y registro de lo que cuentes. |
 | Skill `registrar-comidas` | Le mandas la foto de un plato o le cuentas qué comiste y lo registra por alimento, con rangos en vez de cifras exactas. Corrige, cierra el día cuando confirmas que anotaste todo y cambia tu objetivo. La foto no se guarda y no da dietas. |
+| Skill `revisar-tecnica` | Te explica en palabras simples cómo te salió la técnica de una serie que analizaste en la app (por ahora, la sentadilla): qué error se repite, cuánto creerle y qué probar la próxima vez. El video no sale del teléfono. |
 | Skill `privacidad-datos-salud` | Cuando compartes un examen, un medicamento o una condición médica, te pregunta una sola vez qué puede ver tu entrenador y respeta lo que decidas. Del lado del entrenador, explica los avisos privados sin especular. |
 | Skill `generar-tablero` (plugin `muscle-memory-tableros`) | Genera un tablero de reportes en Python (Streamlit) que corre en tu computador con Docker y lee tu analítica en modo solo lectura. Trae su plantilla. |
 
@@ -33,7 +34,7 @@ Dentro de Claude Code:
 
 - El primer comando registra este repositorio como catálogo (*marketplace*) con el nombre
   `laratech`. No instala nada todavía.
-- El segundo instala el plugin `muscle-memory` de ese catálogo: tres skills y el conector.
+- El segundo instala el plugin `muscle-memory` de ese catálogo: cuatro skills y el conector.
 - El tercero es opcional: agrega la skill de los tableros. Si ya tenías la versión 1.1 o anterior y
   los usas, instálalo: desde la 1.2 van aparte.
 
@@ -58,12 +59,13 @@ claude plugin install muscle-memory@laratech
 ### Usarlo
 
 No tienes que llamar las skills: Claude las usa sola cuando aplica («empecemos el
-entrenamiento», «este fue mi almuerzo», «te paso mi examen de sangre»,
+entrenamiento», «este fue mi almuerzo», «¿cómo me salió la sentadilla?», «te paso mi examen de sangre»,
 «hazme un tablero de mi carga»). Si quieres llamarlas a mano, van con el nombre del plugin delante:
 
 ```text
 /muscle-memory:guiar-sesion-entrenamiento
 /muscle-memory:registrar-comidas
+/muscle-memory:revisar-tecnica
 /muscle-memory:privacidad-datos-salud
 /muscle-memory-tableros:generar-tablero
 ```
